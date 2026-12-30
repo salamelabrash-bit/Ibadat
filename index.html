@@ -331,13 +331,13 @@ document.getElementById('cele').addEventListener('click',function(e){if(e.target
 document.getElementById('wkClose').addEventListener('click',function(){document.getElementById('wkCele').classList.remove('show')});
 document.getElementById('wkCele').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show')});
 /* ===== شهادة الالتزام: نهاية الشهر لمن بلغ 80% فأكثر ===== */
-var CERT_MIN=80,MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var CERT_NOW=true,CERT_MIN=80,MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var CORNER='<svg class="corner %c" viewBox="0 0 40 40"><path d="M2 2h22M2 2v22M8 8h12M8 8v12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="26" cy="26" r="4" fill="currentColor"/></svg>';
 function fitCert(){var f=document.getElementById('cfit'),c=document.getElementById('ccert');if(!f||!c)return;var k=Math.min(1,f.clientWidth/760);c.style.transform='scale('+k+')';f.style.height=c.offsetHeight*k+'px'}
 window.addEventListener('resize',fitCert);
 function certInto(ym,pct,n){
   if(!n)return;
-  var y=+ym.slice(0,4),mo=+ym.slice(5,7),dim=new Date(y,mo,0).getDate(),ended=todayStr()>=dstr(ym,dim),box=document.getElementById('finBox'),h;
+  var y=+ym.slice(0,4),mo=+ym.slice(5,7),dim=new Date(y,mo,0).getDate(),ended=(CERT_NOW&&todayStr().slice(0,7)>=ym)||todayStr()>=dstr(ym,dim),box=document.getElementById('finBox'),h;
   if(!ended)h='<div class="note">تظهر شهادة الالتزام بالعبادات نهاية الشهر لمن بلغ إنجازها '+CERT_MIN+'% فأكثر 🌟</div>';
   else if(pct<CERT_MIN)h='<div class="note">لم يبلغ إنجازك '+CERT_MIN+'% هذا الشهر، حاولي الشهر القادم لتنالي الشهادة.<br>ثبتكِ الله 🌸</div>';
   else{
