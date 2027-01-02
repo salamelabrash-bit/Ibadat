@@ -17,6 +17,7 @@ h1{font-size:18px;text-align:center;color:var(--p);margin:6px 0}
 .mk{width:38px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
 .mk.ok.on{background:#2e8b57;color:#fff;border-color:#2e8b57}
 .mk.no.on{background:#c0392b;color:#fff;border-color:#c0392b}
+.birr .mk.ok{border-color:#2e8b57;color:#2e8b57}.birr .mk.no{border-color:#c0392b;color:#c0392b}.birr .mk.mid{border-color:#e67e22;color:#e67e22}.birr .mk.ok.on,.birr .mk.no.on{color:#fff}.birr .mk.mid.on{background:#e67e22;color:#fff}.birr .name{line-height:1.4}
 .op{padding:6px 8px;border-radius:9px;border:1px solid var(--p);background:#fff;color:var(--p);font-size:13px;cursor:pointer;white-space:nowrap}
 
 .op.on{background:var(--p);color:#fff}
@@ -107,7 +108,20 @@ h1{font-size:22px!important}
 .ccert .sg i{display:block;height:1px;background:var(--g);margin:2px 0 3px}
 .savebtn{display:block;margin:12px auto 0;padding:10px 24px;border:0;border-radius:12px;background:#B0457A;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 .savebtn:active{opacity:.8}
+/* مظهر أفتح مع بريق */
+:root{--p:#8655BE;--bg:#F5EDFC;--line:#D8C1EE;--soft:#EEDFFA}
+body{background:radial-gradient(circle at 15% 10%,#FBD6EA 0,transparent 35%),radial-gradient(circle at 85% 40%,#DCDFFB 0,transparent 38%),radial-gradient(circle at 20% 85%,#FCEBBB 0,transparent 32%),#F5EDFC;background-attachment:fixed}
+.card{background:rgba(255,255,255,.92);box-shadow:0 0 16px rgba(160,100,215,.3)}
+.sec{background:linear-gradient(110deg,#EEDFFA 35%,#fff 50%,#EEDFFA 65%);background-size:250% 100%;animation:shine 3.5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.glit{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
+.glit i{position:absolute;font-style:normal;color:#E8B93A;text-shadow:0 0 6px #FFE9A0;opacity:0;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.85;transform:scale(1.3) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.sec,.glit i{animation:none}}
+@media print{.glit{display:none}}
 </style></head><body>
+<div class="glit" aria-hidden="true"><i style="left:7%;top:5%;font-size:10px;animation-delay:0.00s">✦</i><i style="left:44%;top:28%;font-size:13px;animation-delay:0.45s">✦</i><i style="left:81%;top:51%;font-size:16px;animation-delay:0.90s">✦</i><i style="left:22%;top:74%;font-size:19px;animation-delay:1.35s">✦</i><i style="left:59%;top:3%;font-size:10px;animation-delay:1.80s">✦</i><i style="left:0%;top:26%;font-size:13px;animation-delay:2.25s">✦</i><i style="left:37%;top:49%;font-size:16px;animation-delay:2.70s">✦</i><i style="left:74%;top:72%;font-size:19px;animation-delay:0.00s">✦</i><i style="left:15%;top:1%;font-size:10px;animation-delay:0.45s">✦</i><i style="left:52%;top:24%;font-size:13px;animation-delay:0.90s">✦</i><i style="left:89%;top:47%;font-size:16px;animation-delay:1.35s">✦</i><i style="left:30%;top:70%;font-size:19px;animation-delay:1.80s">✦</i><i style="left:67%;top:93%;font-size:10px;animation-delay:2.25s">✦</i><i style="left:8%;top:22%;font-size:13px;animation-delay:2.70s">✦</i><i style="left:45%;top:45%;font-size:16px;animation-delay:0.00s">✦</i><i style="left:82%;top:68%;font-size:19px;animation-delay:0.45s">✦</i><i style="left:23%;top:91%;font-size:10px;animation-delay:0.90s">✦</i><i style="left:60%;top:20%;font-size:13px;animation-delay:1.35s">✦</i></div>
+
 <h1 id="pname">سلام الأبرش</h1>
 <button class="swap" id="swap">صفاء الأبرش</button>
 <div class="note">الصلوات الخمس كل واحدة 12 درجة (المجموع 60)، والسنن والأذكار كل واحدة 5 درجات (المجموع 40). ✓ تُحسب العبادة منجزة، × لم تُنجز.</div>
@@ -218,6 +232,15 @@ h1{font-size:22px!important}
   <span class="res"></span>
 </div>
 </div>
+<div class="row birr" data-item="birr" data-w="0">
+<div class="name">بر الوالدين<br>ومساعدتهما</div>
+<div class="ctl">
+  <button class="mk ok" data-v="ok" aria-label="نعم">✓</button>
+  <button class="mk no" data-v="no" aria-label="لا">×</button>
+  <button class="mk mid" data-v="mid" aria-label="أحياناً">~</button>
+  <span class="res"></span>
+</div>
+</div>
 </div>
 <div class="card wk" id="wkCard"><div class="sec">نجمة الأسبوع</div><div class="wkhead" id="wkLabel"></div>
 <div class="starwrap" id="starWrap"><svg viewBox="0 0 200 200" role="img" aria-label="نجمة الأسبوع"><defs><clipPath id="starClip"><path id="starClipP"/></clipPath></defs><path class="star-bg" id="starBg"/><g clip-path="url(#starClip)"><g id="liq" style="transform:translateY(190px)"><path class="wave back" d="M0 6 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H0 Z"/><path class="wave" d="M0 10 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H0 Z"/></g></g><path class="star-line" id="starLine"/></svg>
@@ -249,9 +272,12 @@ var store=SAVED.salam;
 function key(item){return document.getElementById('dt').value+'|'+item}
 function isDone(st){return st.mark==='ok'}
 function pts(r,st){var w=parseFloat(r.getAttribute('data-w'))||0;if(r.querySelector('.opts')){if(st.how==='جماعة')return w;if(st.how==='فرد')return 10;return 0}return w}
+/* بر الوالدين: 5 درجات (أحياناً 2.5) ثم يُحسب المجموع من 100، بدءاً من تاريخ إضافته */
+var BIRR_FROM='2027-01-02';
 function dayScore(date){
   var s=0; document.querySelectorAll('.row').forEach(function(r){var st=store[date+'|'+r.getAttribute('data-item')]||{}; if(isDone(st))s+=pts(r,st)});
-  return Math.round(s*10)/10;
+  if(date>=BIRR_FROM){var m=(store[date+'|birr']||{}).mark;s=(s+(m==='ok'?5:m==='mid'?2.5:0))*100/105}
+   return Math.round(s*10)/10;
 }
 function paint(row){
   var item=row.getAttribute('data-item'), st=store[key(item)]||{};
@@ -263,11 +289,13 @@ function paint(row){
   r.classList.toggle('fard', st.mark==='ok'&&st.how==='فرد');
   if(st.mark==='ok'){r.textContent = st.how ? ('✓ '+st.how+' · '+(st.how==='جماعة'?12:10)) : (opts?'اختر فرد أو جماعة':'✓ تم')}
   else if(st.mark==='no'){r.textContent='لم يُنجز'}
+  else if(st.mark==='mid'){r.textContent='أحياناً · 2.5'}
+  if(item==='birr'&&st.mark==='ok'){r.textContent='✓ تم · 5'}
   else {r.textContent=''}
 }
 var celebrated={};
 var encouraged={};
-function allAnswered(d){var ok=true;document.querySelectorAll('.row').forEach(function(r){var st=store[d+'|'+r.getAttribute('data-item')]||{};if(!st.mark||(st.mark==='ok'&&r.querySelector('.opts')&&!st.how))ok=false});return ok}
+function allAnswered(d){var ok=true;document.querySelectorAll('.row').forEach(function(r){if(d<BIRR_FROM&&r.getAttribute('data-item')==='birr')return;var st=store[d+'|'+r.getAttribute('data-item')]||{};if(!st.mark||(st.mark==='ok'&&r.querySelector('.opts')&&!st.how))ok=false});return ok}
 function showMsg(t,p){document.getElementById('celeT').innerHTML=t;document.getElementById('celeP').innerHTML=p;document.getElementById('cele').classList.add('show')}
 function hasNo(d){var n=false;document.querySelectorAll('.row').forEach(function(r){var st=store[d+'|'+r.getAttribute('data-item')]||{};if(st.mark==='no')n=true});return n}
 function checkDone(d,ds){
@@ -578,6 +606,27 @@ function chooser(){gNew.style.display='none';gate.style.display='flex';won=false
  [['salam','سلام'],['safaa','صفاء']].forEach(function(x){gr.appendChild(mk(x[1],function(){start(x[0],function(){if(cur!==x[0])swapBypass()})},'name gfill'))});gB.appendChild(gr)}
 document.addEventListener('click',function(e){if(bypass||!GATE_ON)return;var s=document.getElementById('swap');if(e.target===s||s.contains(e.target)){e.stopPropagation();e.preventDefault();var w=cur==='salam'?'safaa':'salam';start(w,function(){swapBypass()})}},true);
 if(GATE_ON)chooser();else hideGate();
+})();
+</script>
+<script>
+/* رسائل بر الوالدين */
+(function(){
+  var M={
+    ok:['أحسنتِ يا ملكة👑','برّكِ بوالديكِ ومساعدتكِ لهما عمل عظيم.<br>استمري، رضي الله عنكِ وبارك فيكِ 🌸'],
+    mid:['بداية جميلة يا أميرة🌸','ساعدتِ والديكِ أحياناً، وتستطيعين أكثر.<br>ابتسامة وكلمة طيبة ومساعدة صغيرة تُسعدهما 💛'],
+    no:['غداً أجمل يا أميرة🌷','قال الله تعالى: ﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾<br>بادري بقبلة على يد أمكِ وأبيكِ، واسأليهما: كيف أساعدكما؟']
+  };
+  var pending=null,cele=document.getElementById('cele');
+  function flush(){
+    if(!pending||cele.classList.contains('show'))return;
+    var v=pending;pending=null;showMsg(M[v][0],M[v][1]);
+    if(v==='ok'){burst(cv.width/2,cv.height*.4,100);if(!raf)raf=requestAnimationFrame(loop)}
+  }
+  document.querySelectorAll('.birr .mk').forEach(function(b){
+    b.addEventListener('click',function(){pending=b.classList.contains('on')?b.getAttribute('data-v'):null;flush()});
+  });
+  document.getElementById('celeClose').addEventListener('click',flush);
+  cele.addEventListener('click',function(e){if(e.target===this)flush()});
 })();
 </script>
 </body></html>
